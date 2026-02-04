@@ -1,0 +1,24 @@
+ORG 100H
+
+MOV SI, 1200H           
+MOV CL, [SI]            
+INC SI
+
+
+MOV AL, [SI]
+DEC CL
+
+L2:
+INC SI
+CMP AL, [SI]
+JNB L1
+MOV AL,[SI]
+
+
+L1:
+DEC CL
+JNZ L2
+    
+MOV DI, 1300H
+MOV [DI], AL
+HLT
