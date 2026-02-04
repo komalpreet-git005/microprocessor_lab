@@ -1,0 +1,23 @@
+ORG 100H
+
+MOV SI, 1200H        ; Point to count
+MOV CL, [SI]         ; Load number of elements
+INC SI               ; Point to first 16-bit number
+
+MOV AX, [SI]         ; Load first number as maximum
+DEC CL               ; One element already used
+
+L2:
+ADD SI, 2            ; Move to next 16-bit number
+CMP AX, [SI]         ; Compare current max with next value
+JNB L1               ; If AX >= [SI], skip update
+MOV AX, [SI]         ; Else, update maximum
+
+L1:
+DEC CL
+JNZ L2               ; Repeat until count = 0
+
+MOV DI, 1300H        ; Destination address
+MOV [DI], AX         ; Store maximum 16-bit value
+
+HLT
